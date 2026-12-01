@@ -210,6 +210,7 @@ R_m6
 
 # step 5 within subject centering
 
+
 ```{r}
 
 # Center annual density per individual
@@ -234,7 +235,10 @@ m7 <- glmmTMB::glmmTMB(
 summary(m7)
 confint(m7)
 ```
-# visualisation
+
+
+# visualisation can be done in several ways.
+The first one is very simple, but does not really give a good account of the model. It just shows the individual data
 
 ```{r}
 library(viridis)
@@ -260,7 +264,7 @@ graph_m7
 
   ```
 
-Step xx: visualising the within and between individual effect, by using the predictions of the model (m7)
+# visualising the within and between individual effect, by using the predictions of the model (m7)
 In this graph both the population effect is shown (which can be considered as the between individual effect), and also the within individual effect as a separate line.
 
 
@@ -301,7 +305,7 @@ pred_within$dens_within2<- pred_within$denswithin+dens_midrange
 linewidth_between = 0.9
 linewidth_within = 1.4
 
-theme_cater<- theme( axis.line = element_line(colour = "black"),panel.grid.major = element_blank(),panel.grid.minor = element_blank(),
+theme_mix<- theme( axis.line = element_line(colour = "black"),panel.grid.major = element_blank(),panel.grid.minor = element_blank(),
                      panel.background = element_rect(colour="transparent",fill=NA), panel.border=element_rect(fill = NA, colour="black"),
                      legend.key = element_rect(fill = NA, colour = NA, size = 0.15),axis.text=element_text(size=13),
                      legend.title=element_text(size=20),legend.text=element_text(size=20),legend.justification=c(1,0), legend.position="none",axis.title=element_text(size=14),
@@ -322,7 +326,7 @@ FigureCentring <- ggplot()+
   scale_x_continuous(limits=c(0,2.4))+ scale_y_continuous(limits=c(7,11))+
  
     ### Other stuff
-  theme_cater+
+  theme_mix+
   ylab('Avg annual clutch suze')+
   xlab('Annual population density (pair/ha)')+
   scale_linetype_manual(values = c(2, 1), guide = NULL)+
